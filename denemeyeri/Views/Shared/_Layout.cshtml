@@ -1,0 +1,118 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Özcan's Fishing Gear</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+</head>
+<body>
+
+    
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow py-3">
+            <div class="container-fluid px-5">
+
+                <a class="navbar-brand fw-bold fs-4 me-4" href="/">
+                    🎣 Özcan Fishing Gear
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#anaMenu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="anaMenu">
+
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                        <li class="nav-item">
+                            <a class="nav-link active" href="/">Home Page</a>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                Shopping
+                            </a>
+                            <ul class="dropdown-menu shadow">
+                                <li><a class="dropdown-item" href="/Home/Rods">Rods</a></li>
+                                <li><a class="dropdown-item" href="/Home/Reels">Reels</a></li>
+                                <li><a class="dropdown-item" href="/Home/Lines">Lines</a></li>
+                            </ul>
+                        </li>
+
+                    </ul>
+
+                    <div class="d-flex">
+                        <a class="btn btn-outline-light btn-sm px-3 me-2" href="#">
+                            <i class="bi bi-person-plus-fill"></i> Sign Up
+                        </a>
+                        <a class="btn btn-light btn-sm px-3 text-dark fw-bold" href="#">
+                            <i class="bi bi-box-arrow-in-right"></i> Login
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+
+    <footer class="bg-dark text-white pt-5 pb-3 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h5 class="text-uppercase text-warning">Özcan's Fishing Gear</h5>
+                    <p class="small text-white-50">
+                        Amatör ve profesyonel balıkçılar için en kaliteli ekipmanlar.
+                        "Rastgele" demeden önce bize uğrayın.
+                    </p>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <h5 class="text-uppercase text-warning">KATEGORİLER</h5>
+                    <ul class="list-unstyled">
+                        <li><a asp-controller="Home" asp-action="Rods" class="text-white-50 text-decoration-none">Olta Kamışları</a></li>
+                        <li><a asp-controller="Home" asp-action="Reels" class="text-white-50 text-decoration-none">Olta Makineleri</a></li>
+                        <li><a asp-controller="Home" asp-action="Lines" class="text-white-50 text-decoration-none">Misinalar</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <h5 class="text-uppercase text-warning">İLETİŞİM</h5>
+                    <p class="small text-white-50">
+                        <i class="bi bi-geo-alt-fill"></i> İnegöl, Bursa<br>
+                        <i class="bi bi-envelope-fill"></i> info@ozcanfishing@gmail.com<br>
+                        <i class="bi bi-whatsapp"></i> +90 555 000 00 00
+                    </p>
+                </div>
+            </div>
+
+            <hr class="bg-secondary" />
+
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="small mb-0">&copy; @DateTime.Now.Year - Tüm Hakları Saklıdır.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <a href="https://www.instagram.com/ozcanverstappen/" target="_blank" class="text-white me-3"><i class="bi bi-instagram"></i></a>
+                    <a href="https://www.facebook.com/ozcanverstappen/about?locale=tr_TR" target="_blank" class="text-white me-3"><i class="bi bi-facebook"></i></a>
+                    <a href="https://x.com/almaseratiw" target="_blank" class="text-white"><i class="bi bi-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,41 @@
+﻿@model IEnumerable<denemeyeri.Models.Products>
+
+@{
+    ViewData["Title"] = "Lines";
+}
+
+<div class="container-fluid mt-4">
+    <div class="row row-cols-1 row-cols-md-3 row-cols-lg-5 g-4">
+
+        @foreach (var item in Model)
+        {
+            <div class="col">
+                <div class="card h-100 shadow-sm product-card">
+
+                    <div class="img-container">
+                        <img src="~/images/@(string.IsNullOrEmpty(item.ImageUrl) ? "no-image.jpg" : item.ImageUrl)"
+                             class="product-img"
+                             alt="@item.Name">
+                    </div>
+
+                    <div class="card-body d-flex flex-column">
+                        <small class="text-secondary fw-bold text-uppercase mb-1">@item.Brand</small>
+
+                        <h6 class="card-title fw-bold text-dark">@item.Name</h6>
+
+                        <p class="card-text text-muted small flex-grow-1">
+                            @(item.Description != null && item.Description.Length > 50
+                                                    ? item.Description.Substring(0, 50) + "..."
+                                                    : item.Description)
+                    </p>
+
+                        <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
+                            <span class="price-tag text-primary fw-bolder">@item.Price.ToString("N2") ₺</span>
+                            <button class="btn btn-sm btn-outline-dark rounded-pill px-3">İncele</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                }
+    </div>
+</div>
